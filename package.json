@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate",
-    "db:push": "prisma db push",
+    "db:push": "bash -c 'test -n \"$DIRECT_URL\" || (echo \"DIRECT_URL fehlt in .env\" >&2; exit 1); DATABASE_URL=\"$DIRECT_URL\" prisma db push'",
     "db:studio": "prisma studio"
   },
   "dependencies": {

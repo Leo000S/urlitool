@@ -29,7 +29,7 @@ Kopiere `.env.example` nach `.env` und trage deine Supabase-Werte ein:
 | Variable | Beschreibung |
 |----------|--------------|
 | `DATABASE_URL` | Supabase Postgres (Transaction pooler, Port 6543) |
-| `DIRECT_URL` | Supabase Postgres (Direct, Port 5432) — nur für `npm run db:push` |
+| `DIRECT_URL` | Supabase Postgres (Direct, Port 5432) — nur lokal für `npm run db:push`, **nicht auf Vercel** |
 | `SUPABASE_URL` | Supabase Project URL |
 | `SUPABASE_SERVICE_KEY` | Supabase Service Role Key (geheim!) |
 

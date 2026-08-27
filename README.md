@@ -24,23 +24,28 @@ App läuft auf [http://localhost:3000](http://localhost:3000).
 
 ## Umgebungsvariablen
 
-Kopiere `.env.example` nach `.env`:
+Kopiere `.env.example` nach `.env` und trage deine Supabase-Werte ein:
 
 | Variable | Beschreibung |
 |----------|--------------|
-| `DATABASE_URL` | SQLite lokal: `file:./dev.db` |
-| `SUPABASE_URL` | Optional: Supabase-Projekt-URL für Foto-Storage |
-| `SUPABASE_SERVICE_KEY` | Optional: Supabase Service Role Key |
+| `DATABASE_URL` | Supabase Postgres (Transaction pooler, Port 6543) |
+| `DIRECT_URL` | Supabase Postgres (Direct, Port 5432) — nur für `npm run db:push` |
+| `SUPABASE_URL` | Supabase Project URL |
+| `SUPABASE_SERVICE_KEY` | Supabase Service Role Key (geheim!) |
 
-Ohne Supabase werden Fotos lokal in `public/uploads/` gespeichert (gut für Entwicklung).
+Ohne `SUPABASE_URL` / `SUPABASE_SERVICE_KEY` werden Fotos lokal in `public/uploads/` gespeichert (nur für lokale Entwicklung ohne Storage).
 
-## Deployment (Free Tier)
+Nach dem Anlegen des Supabase-Projekts einmalig:
 
-1. **Vercel** — App hosten
-2. **Turso** oder **Supabase Postgres** — Datenbank (`DATABASE_URL`)
-3. **Supabase Storage** — Bucket `photos` anlegen (öffentlich lesbar)
+```bash
+npm run db:push
+```
 
-Beispiel Supabase Storage Bucket-Policy: Public read, authenticated/service write.
+## Deployment
+
+1. Supabase-Projekt + Storage-Bucket `photos` anlegen (siehe Anleitung vom Agent)
+2. Env-Vars in **Vercel** setzen (`DATABASE_URL`, `DIRECT_URL` optional lokal, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`)
+3. Repo importieren und deployen
 
 ## Spielablauf
 

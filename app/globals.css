@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf6f0;
+  --foreground: #2c2416;
+  --card: #fffef9;
+  --card-border: #e8dcc8;
+  --accent: #c45c3e;
+  --accent-hover: #a8482f;
+  --italy-green: #009246;
+  --italy-red: #ce2b37;
+  --sea: #1a6b7a;
+  --sea-light: #e8f4f6;
+  --success: #009246;
+  --muted: #7a6f5e;
+  --shadow: 0 4px 20px rgba(44, 36, 22, 0.08);
+}
+
+body {
+  background: var(--background);
+  background-image:
+    linear-gradient(180deg, rgba(0, 146, 70, 0.04) 0%, transparent 8%),
+    linear-gradient(0deg, rgba(206, 43, 55, 0.03) 0%, transparent 6%),
+    radial-gradient(ellipse at top, #fff8ee 0%, var(--background) 70%);
+  color: var(--foreground);
+  font-family: var(--font-body, system-ui, -apple-system, sans-serif);
+  min-height: 100dvh;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+}
+
+input,
+textarea,
+button,
+select {
+  font: inherit;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+}
+
+.card-italy {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.stripe-italy {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    var(--italy-green) 33.33%,
+    white 33.33% 66.66%,
+    var(--italy-red) 66.66%
+  );
+}
+
+.badge-phase {
+  background: var(--sea-light);
+  color: var(--sea);
+  border: 1px solid rgba(26, 107, 122, 0.2);
+}
+
+.badge-host {
+  background: rgba(196, 92, 62, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(196, 92, 62, 0.25);
+}

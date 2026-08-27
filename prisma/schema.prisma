@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum GamePhase {
+  lobby
+  suggesting
+  selecting
+  playing
+  finished
+}
+
+model Game {
+  id                  String        @id @default(cuid())
+  code                String        @unique
+  phase               GamePhase     @default(lobby)
+  hostParticipantId   String?
+  winnerParticipantId String?
+  photosRevealedAt    DateTime?
+  photoVotingOpen     Boolean       @default(false)
+  bingoTarget         Int           @default(5)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  participants        Participant[]
+  suggestions         Suggestion[]
+  photos              Photo[]
+}
+
+model Participant {
+  id                String                  @id @default(cuid())
+  gameId            String
+  name              String
+  selectionComplete Boolean                 @default(false)
+  joinedAt          DateTime?
+  createdAt         DateTime                @default(now())
+  game              Game                    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  suggestions       Suggestion[]
+  bingoPicks        BingoPick[]
+  photos            Photo[]
+  hiddenFrom        SuggestionHiddenFrom[]
+  photoVotes        PhotoVote[]
+
+  @@unique([gameId, name])
+}
+
+model Suggestion {
+  id         String                 @id @default(cuid())
+  gameId     String
+  authorId   String
+  text       String
+  happenedAt DateTime?
+  createdAt  DateTime               @default(now())
+  game       Game                   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  author     Participant            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  bingoPicks BingoPick[]
+  hiddenFrom SuggestionHiddenFrom[]
+}
+
+model SuggestionHiddenFrom {
+  id            String      @id @default(cuid())
+  suggestionId  String
+  participantId String
+  suggestion    Suggestion  @relation(fields: [suggestionId], references: [id], onDelete: Cascade)
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@unique([suggestionId, participantId])
+}
+
+model BingoPick {
+  id            String      @id @default(cuid())
+  participantId String
+  suggestionId  String
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  suggestion    Suggestion  @relation(fields: [suggestionId], references: [id], onDelete: Cascade)
+
+  @@unique([participantId, suggestionId])
+}
+
+model Photo {
+  id            String      @id @default(cuid())
+  gameId        String
+  authorId      String
+  storageUrl    String
+  caption       String?
+  createdAt     DateTime    @default(now())
+  game          Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  author        Participant @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  votes         PhotoVote[]
+}
+
+model PhotoVote {
+  id        String      @id @default(cuid())
+  photoId   String
+  voterId   String
+  points    Int         @default(1)
+  createdAt DateTime    @default(now())
+  photo     Photo       @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  voter     Participant @relation(fields: [voterId], references: [id], onDelete: Cascade)
+
+  @@unique([photoId, voterId])
+}
